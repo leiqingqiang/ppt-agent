@@ -19,6 +19,8 @@ Windows PowerShell 在克隆、进入目录后改用 `./install-codex.ps1`，或
 
 ## 使用
 
+默认运行 `scripts/run.py 工作目录` 会先生成高保真输出，再生成 `native.pptx` 和对象报告。`--fidelity` 只做高保真渲染；`--editable` 保留旧的高保真加文字版组合。原生转换失败时返回非零状态，已生成的高保真稿仍可用。重新导出原生版前已有原生文件会移入工作目录 `previous-exports/`。
+
 新开 Codex 会话，输入：
 
 ```text
@@ -34,3 +36,11 @@ python3 ~/.agents/skills/ppt-agent/scripts/run.py /path/to/deck --editable
 `export/` 下有整页图片版 PPTX、PNG、PDF、自包含 HTML 和备注。`--editable` 额外生成文字可编辑的 PPTX，要求文字是直接位于 SVG 根下的单行 text，使用六位十六进制填充色，无嵌套、变换或 CSS。背景图形不拆分，字体替换可能影响排版。复杂 SVG 请去掉此参数。重新导出可能替换同名文件，请为每份演示单独建目录。
 
 本地导出不调用 Gemini。外部审查是可选步骤，须先获用户许可。上游同步时先审查共享文件和工作流变化，再运行安装器的隔离测试，不要直接覆盖已安装的文件。
+
+## 默认交付原生可编辑版与高保真版
+
+```sh
+python3 ~/.agents/skills/ppt-agent/scripts/run.py /path/to/deck --native
+```
+
+仅指定 `--native` 时独立生成 `export/native.pptx` 与 `export/native-report.json`，保留已有的高保真稿和文字版。纯色背景、基础形状、文字与分组可在 PowerPoint 中编辑。仅支持受限 SVG，不保证复杂样式一致。`--native` 与 `--editable` 分开运行。图表和表格的数据格式与限制见 [原生导出说明](../codex/ppt-agent/references/native.md)。
