@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Agent"
+  short_description: "制作中文演示文稿，生成 SVG、PPTX、PDF 与离线预览"
+  default_prompt: "使用 $ppt-agent 根据我的材料规划并生成一份演示文稿。"

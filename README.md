@@ -1,5 +1,7 @@
 # PPT Agent
 
+> **Codex 用户**：请使用本 Fork 的 `codex` 分支，参阅 [中文安装与使用说明](docs/codex.md)。支持本地导出 PPTX、PDF、PNG、离线 HTML 与演讲备注。下方原版 Claude Code 安装步骤不适用于 Codex。
+
 多智能体 PPT 幻灯片生成工作流，支持跨平台运行。
 
 LLM 生成 + Gemini 审查，输出 SVG 1280×720 Bento Grid 布局的演示幻灯片。
